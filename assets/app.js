@@ -288,7 +288,7 @@
     return '<div class="shop-head"><h3>' + esc(title) + '</h3><p>' + el + ' 기운에 맞춰 골랐어요. 안 사도 괜찮습니다.</p></div>'
       + '<div class="shop-list"><a class="shop-item is-match" href="' + esc(s.url) + '" target="_blank" rel="sponsored noopener noreferrer">'
       + '<span class="glyph">' + el + '</span><span class="tx"><b>' + esc(s.name) + '</b><span>' + esc(s.note)
-      + ' <em>오늘의 기운</em></span></span>'
+      + ' <em>오늘의 추천</em></span></span>'
       + '<span class="go">보기 →</span></a></div>';
   }
 
