@@ -179,6 +179,7 @@
     else if (state.tab === 'tarot') speak(active, state.tarot ? p.drawPrompt : p.welcomeTarot);
     else speak(active, state.f ? p.resultIntro : (state.step === 2 ? p.step2 : state.step === 3 ? p.step3 : p.welcomeFortune));
     if (state.f) renderFortune();
+    if (state.tab === 'tarot' && window.__vforgeTarotRedraw) window.__vforgeTarotRedraw();
   }
 
   /* ---------------- tabs ---------------- */
@@ -230,7 +231,7 @@
       line = who + '에게 오늘은 ‘' + god + '’의 기운이 흐릅니다. ' + (DAILY_GOD[god] || '');
       state.dailyGod = god;
     } else {
-      line = '오늘은 ' + todayEl + '(' + todayEl + ') 기운이 도는 날이에요. ' + DAILY_EL[todayEl];
+      line = '오늘은 ' + todayEl + ' 기운이 도는 날이에요. ' + DAILY_EL[todayEl];
       state.dailyGod = null;
     }
     var color = D.elements[todayEl].color, num = ((t.y + t.m + t.d) % 9) + 1;
@@ -243,7 +244,7 @@
       + '</div>'
       + '<button class="card3d daily-card' + (state.dailyOpen ? ' flipped' : '') + '" id="dailyCard" type="button" aria-label="오늘의 타로 카드 보기">'
       + '<span class="face face--back">' + BACK + '</span>'
-      + '<span class="face face--front' + (rev ? ' is-rev' : '') + '">'
+      + '<span class="face face--front' + (rev ? ' is-rev' : '') + '" aria-hidden="' + (state.dailyOpen ? 'false' : 'true') + '">'
       + '<span class="num">' + esc(card.n) + '</span>'
       + '<span class="art">' + artSvg(card.art) + '</span>'
       + '<span class="nm">' + esc(card.kr) + '</span>'
@@ -266,6 +267,8 @@
     cardBtn.addEventListener('click', function () {
       state.dailyOpen = true;
       cardBtn.classList.add('flipped');
+      var fr = cardBtn.querySelector('.face--front');
+      if (fr) fr.setAttribute('aria-hidden', 'false');
       var tap = body.querySelector('.daily-tap');
       if (tap) tap.classList.add('is-off');
       speak($('bubbleDaily'), tarotLine(p, card, rev, '오늘'));
@@ -284,7 +287,8 @@
     if (!s) return '';
     return '<div class="shop-head"><h3>' + esc(title) + '</h3><p>' + el + ' 기운에 맞춰 골랐어요. 안 사도 괜찮습니다.</p></div>'
       + '<div class="shop-list"><a class="shop-item is-match" href="' + esc(s.url) + '" target="_blank" rel="sponsored noopener noreferrer">'
-      + '<span class="glyph">' + el + '</span><span class="tx"><b>' + esc(s.name) + '</b><span>' + esc(s.note) + '</span></span>'
+      + '<span class="glyph">' + el + '</span><span class="tx"><b>' + esc(s.name) + '</b><span>' + esc(s.note)
+      + ' <em>오늘의 기운</em></span></span>'
       + '<span class="go">보기 →</span></a></div>';
   }
 
@@ -380,6 +384,10 @@
     $('tarotCopy').addEventListener('click', function () { copyText(txt + '\n' + SITE, '요약을 복사했어요.'); });
   }
   drawBtn.addEventListener('click', draw);
+  window.__vforgeTarotRedraw = function () {
+    if (!tState.drawn) return;
+    if (tState.flipped.filter(function (x) { return x; }).length === 3) renderTarotReading();
+  };
 
   /* ================= 2027 운세 ================= */
   var ySel = $('bYear'), mSel = $('bMonth'), dSel = $('bDay'), tSel = $('bTime');
@@ -391,19 +399,19 @@
   (function fill() {
     var html = '', y;
     for (y = 2027; y >= 1930; y--) html += '<option value="' + y + '">' + y + '</option>';
-    ySel.innerHTML = html; ySel.value = '1997';
+    ySel.innerHTML = '<option value="">선택</option>' + html;
     html = '';
     for (y = 1; y <= 12; y++) html += '<option value="' + y + '">' + y + '</option>';
-    mSel.innerHTML = html; mSel.value = '3';
-    rebuildDays(1997, 3, '17');
+    mSel.innerHTML = '<option value="">선택</option>' + html;
+    rebuildDays(new Date().getFullYear(), 1, '1', true);
   })();
-  function rebuildDays(y, m, keep) {
-    var max = cal === 'lunar' ? 30 : new Date(y, m, 0).getDate();
+  function rebuildDays(y, m, keep, placeholder) {
+    var max = cal === 'lunar' ? 30 : (y && m ? new Date(y, m, 0).getDate() : 31);
     var prev = parseInt(keep || dSel.value || '1', 10);
-    var html = '';
+    var html = placeholder ? '<option value="">선택</option>' : '';
     for (var d = 1; d <= max; d++) html += '<option value="' + d + '">' + d + '</option>';
     dSel.innerHTML = html;
-    dSel.value = String(prev <= max ? prev : 1);
+    dSel.value = placeholder ? '' : String(prev <= max ? prev : 1);
   }
   ySel.addEventListener('change', function () { rebuildDays(+ySel.value, +mSel.value); });
   mSel.addEventListener('change', function () { rebuildDays(+ySel.value, +mSel.value); });
@@ -437,6 +445,12 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-next]'), function (b) {
     b.addEventListener('click', function () {
       state.name = ($('uName').value || '').trim().slice(0, 12);
+      if (+b.dataset.next === 3 && (!ySel.value || !mSel.value || !dSel.value)) {
+        formError.hidden = false;
+        formError.textContent = '생년월일을 연도·월·일 모두 골라 주세요.';
+        return;
+      }
+      formError.hidden = true;
       goStep(+b.dataset.next);
     });
   });
@@ -509,8 +523,9 @@
     var cards = idxs.map(function (ci, i) {
       var card = D.cards[ci], rev = rnd() < 0.42, r = rev ? card.rev : card.up;
       return '<div class="mini-card"><div class="mini-art' + (rev ? ' is-rev' : '') + '">' + artSvg(card.art) + '</div>'
-        + '<p class="mini-pos">' + esc(POS[i].name) + '</p><p class="mini-name">' + esc(card.kr) + ' <span>' + (rev ? '역' : '정') + '</span></p>'
-        + '<p class="mini-line">' + esc(tarotLine(p, card, rev, POS[i].name)) + '</p></div>';
+        + '<div class="mini-tx"><p class="mini-pos">' + esc(POS[i].name) + '</p>'
+        + '<p class="mini-name">' + esc(card.kr) + ' <span>' + (rev ? '역방향' : '정방향') + '</span></p>'
+        + '<p class="mini-line">' + esc(tarotLine(p, card, rev, POS[i].name)) + '</p></div></div>';
     }).join('');
 
     fResult.innerHTML = ''
@@ -573,7 +588,8 @@
       if (!s) return '';
       var match = weakList.indexOf(el) >= 0;
       return '<a class="shop-item' + (match ? ' is-match' : '') + '" href="' + esc(s.url) + '" target="_blank" rel="sponsored noopener noreferrer">'
-        + '<span class="glyph">' + el + '</span><span class="tx"><b>' + esc(s.name) + '</b><span>' + esc(s.note) + '</span></span>'
+        + '<span class="glyph">' + el + '</span><span class="tx"><b>' + esc(s.name) + '</b><span>' + esc(s.note)
+        + (match ? ' <em>지금 필요한 기운</em>' : '') + '</span></span>'
         + '<span class="go">보기 →</span></a>';
     }).join('');
   }

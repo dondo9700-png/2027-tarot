@@ -316,14 +316,18 @@ select.input {
 .weak-box p { margin: 0; font-size: 12px; color: var(--muted); word-break: keep-all; }
 .weak-box .kv { margin-top: 6px; font-size: 11px; color: var(--gold-2); }
 
-.mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.mini-card { border: 1px solid var(--gold-line); border-radius: 11px; padding: 9px 7px; background: rgba(255,255,255,.022); min-width: 0; }
-.mini-art { width: 100%; margin-bottom: 5px; }
-.mini-art svg { width: 100%; height: auto; display: block; }
-.mini-pos { margin: 0; font-size: 9px; color: var(--muted-2); letter-spacing: .02em; }
-.mini-name { margin: 1px 0 4px; font-family: var(--serif); font-size: 11.5px; color: #fff7e8; }
-.mini-name span { font-size: 8.5px; color: var(--gold); }
-.mini-line { margin: 0; font-size: 10px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+.mini-cards { display: grid; gap: 7px; }
+.mini-card {
+  display: flex; gap: 11px; align-items: flex-start;
+  border: 1px solid var(--gold-line); border-radius: 11px; padding: 10px 11px;
+  background: rgba(255,255,255,.022);
+}
+.mini-art svg { width: 34px; height: 34px; display: block; }
+.mini-tx { flex: 1 1 auto; min-width: 0; }
+.mini-pos { margin: 0; font-size: 9.5px; color: var(--muted-2); letter-spacing: .02em; }
+.mini-name { margin: 1px 0 4px; font-family: var(--serif); font-size: 12.5px; color: #fff7e8; }
+.mini-name span { font-size: 9px; color: var(--gold); }
+.mini-line { margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
 
 .shop-head { margin: 14px 0 6px; }
 .shop-head h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 14px; color: #fff8ea; }
@@ -350,10 +354,10 @@ select.input {
 .shop-item .tx span { display: block; font-size: 10.5px; color: var(--muted-2); }
 .shop-item .go { font-size: 11px; color: var(--gold); flex: 0 0 auto; }
 .shop-item.is-match { border-color: rgba(217,176,106,.55); background: rgba(217,176,106,.1); }
-.shop-item.is-match .tx b::after {
-  content: '필요한 기운'; font-size: 8.5px; color: #14111f; background: var(--gold);
-  border-radius: 4px; padding: 0 5px; margin-left: 5px; vertical-align: 1px; font-weight: 700; white-space: nowrap;
+.shop-item .tx em {
+  font-style: normal; color: var(--gold-2); font-weight: 600; white-space: nowrap;
 }
+.shop-item .tx em::before { content: '· '; color: var(--muted-2); }
 
 .share-row { display: flex; gap: 7px; margin-top: 16px; flex-wrap: wrap; }
 .share-row .btn { flex: 1 1 132px; margin: 0; }
