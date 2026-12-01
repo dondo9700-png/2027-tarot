@@ -244,13 +244,7 @@
       + '</div>'
       + '<button class="card3d daily-card' + (state.dailyOpen ? ' flipped' : '') + '" id="dailyCard" type="button" aria-label="오늘의 타로 카드 보기">'
       + '<span class="face face--back">' + BACK + '</span>'
-      + '<span class="face face--front' + (rev ? ' is-rev' : '') + '" aria-hidden="' + (state.dailyOpen ? 'false' : 'true') + '">'
-      + '<span class="num">' + esc(card.n) + '</span>'
-      + '<span class="art">' + artSvg(card.art) + '</span>'
-      + '<span class="nm">' + esc(card.kr) + '</span>'
-      + '<span class="kw">' + esc(reading.kw) + '</span>'
-      + '<span class="badge">' + (rev ? '역방향' : '정방향') + '</span>'
-      + '</span></button>'
+      + '<span class="face face--front' + (rev ? ' is-rev' : '') + '"></span></button>'
       + '<p class="daily-tap' + (state.dailyOpen ? ' is-off' : '') + '">카드를 눌러 오늘의 카드를 확인하세요</p>'
       + '<div class="daily-line"><p>' + esc(line) + '</p></div>'
       + '<div class="lucky daily-lucky">'
@@ -264,11 +258,20 @@
       + '<button class="btn btn--ghost" id="dailyGo" type="button">2027년 내 운세 →</button></div>';
 
     var cardBtn = $('dailyCard');
+    function fillDailyFront() {
+      var fr = cardBtn.querySelector('.face--front');
+      if (!fr || fr.childNodes.length || !cardBtn.classList.contains('flipped')) return;
+      fr.innerHTML = '<span class="num">' + esc(card.n) + '</span>'
+        + '<span class="art">' + artSvg(card.art) + '</span>'
+        + '<span class="nm">' + esc(card.kr) + '</span>'
+        + '<span class="kw">' + esc(reading.kw) + '</span>'
+        + '<span class="badge">' + (rev ? '역방향' : '정방향') + '</span>';
+    }
+    if (state.dailyOpen) setTimeout(fillDailyFront, 60);
     cardBtn.addEventListener('click', function () {
       state.dailyOpen = true;
       cardBtn.classList.add('flipped');
-      var fr = cardBtn.querySelector('.face--front');
-      if (fr) fr.setAttribute('aria-hidden', 'false');
+      setTimeout(fillDailyFront, reduceMotion ? 0 : 180);
       var tap = body.querySelector('.daily-tap');
       if (tap) tap.classList.add('is-off');
       speak($('bubbleDaily'), tarotLine(p, card, rev, '오늘'));
