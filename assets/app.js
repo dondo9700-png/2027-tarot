@@ -5,7 +5,7 @@
   var D = window.VFData, EX = window.VFEXTRA, PS = window.VFPERSONAS, SHOP = window.VF_SHOP || {};
   var E = window.VFManseryeok;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SITE = 'https://dondo9700-png.github.io/2027-tarot/';
+  var SITE = 'https://tarot-2027.vercel.app/';
 
   var DAILY_HELLO = {
     starlight: '오늘의 별이 이렇게 빛나고 있어요. 카드를 한 장 눌러 볼까요?',
