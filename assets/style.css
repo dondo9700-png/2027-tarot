@@ -214,8 +214,8 @@ select.input {
 .face--back svg { width: 64%; height: auto; opacity: .92; }
 .face--front {
   transform: rotateY(180deg); background: linear-gradient(170deg, #1d1830 0%, #100d1a 70%);
-  padding: 8px 6px 9px; display: flex; flex-direction: column; align-items: center;
-  justify-content: space-between; text-align: center;
+  padding: 10px 6px 11px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 9px; text-align: center;
 }
 .face--front .num { font-family: 'Cormorant Garamond', var(--serif); font-size: 10px; letter-spacing: .12em; color: var(--gold); opacity: .85; }
 .face--front .art { width: 60%; }
