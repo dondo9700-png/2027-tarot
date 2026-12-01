@@ -197,7 +197,7 @@ select.input {
   transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.75,.2,1);
   cursor: pointer; border: 0; padding: 0; background: transparent;
 }
-.card3d.dealt { animation: deal .45s ease both; }
+.card3d.dealt { animation: deal .45s ease; }
 @keyframes deal { from { opacity: 0; transform: translateY(14px) rotate(-2deg); } to { opacity: 1; transform: none; } }
 .card3d.flipped { transform: rotateY(180deg); }
 .face {
