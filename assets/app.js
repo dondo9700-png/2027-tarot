@@ -403,18 +403,20 @@
     html = '';
     for (y = 1; y <= 12; y++) html += '<option value="' + y + '">' + y + '</option>';
     mSel.innerHTML = '<option value="">선택</option>' + html;
-    rebuildDays(new Date().getFullYear(), 1, '1', true);
+    rebuildDays();
   })();
-  function rebuildDays(y, m, keep, placeholder) {
+  var dayVal = '';
+  function rebuildDays() {
+    var y = +ySel.value, m = +mSel.value;
     var max = cal === 'lunar' ? 30 : (y && m ? new Date(y, m, 0).getDate() : 31);
-    var prev = parseInt(keep || dSel.value || '1', 10);
-    var html = placeholder ? '<option value="">선택</option>' : '';
+    var html = '<option value="">선택</option>';
     for (var d = 1; d <= max; d++) html += '<option value="' + d + '">' + d + '</option>';
     dSel.innerHTML = html;
-    dSel.value = placeholder ? '' : String(prev <= max ? prev : 1);
+    dSel.value = (dayVal && +dayVal <= max) ? dayVal : '';
   }
-  ySel.addEventListener('change', function () { rebuildDays(+ySel.value, +mSel.value); });
-  mSel.addEventListener('change', function () { rebuildDays(+ySel.value, +mSel.value); });
+  ySel.addEventListener('change', function () { rebuildDays(); });
+  mSel.addEventListener('change', function () { rebuildDays(); });
+  dSel.addEventListener('change', function () { dayVal = dSel.value; });
   Array.prototype.forEach.call(document.querySelectorAll('.seg'), function (b) {
     b.addEventListener('click', function () {
       cal = b.dataset.cal;
@@ -424,7 +426,7 @@
         o.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       leapWrap.hidden = cal !== 'lunar';
-      rebuildDays(+ySel.value, +mSel.value);
+      rebuildDays();
     });
   });
 
@@ -463,6 +465,11 @@
     formError.hidden = true;
     state.name = ($('uName').value || '').trim().slice(0, 12);
     var y = +ySel.value, m = +mSel.value, d = +dSel.value;
+    if (!y || !m || !d) {
+      formError.hidden = false;
+      formError.textContent = '생년월일을 연도·월·일 모두 골라 주세요.';
+      return;
+    }
     var solar = { y: y, m: m, d: d }, note = '';
     if (cal === 'lunar') {
       var conv = E.lunarToSolar(y, m, d, leapBox.checked);
