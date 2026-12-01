@@ -568,7 +568,7 @@
       + '<div class="chart">' + bars + '</div>'
       + '<div class="weak-box"><span class="swatch" style="background:' + D.elements[weakEl].hex + '"></span>'
       + '<div><h4>' + esc(weakList.join('·')) + ' 기운 채우기</h4>'
-      + '<p>' + esc(EX.elementLine[weakEl]) + '</p>'
+      + weakList.map(function (el) { return '<p>' + esc(EX.elementLine[el]) + '</p>'; }).join('')
       + '<p class="kv">행운의 색 ' + esc(D.elements[weakEl].color) + ' · 방향 ' + esc(D.elements[weakEl].dir) + ' · 숫자 ' + esc(D.elements[weakEl].nums) + '</p></div></div>'
       + '<p class="disclosure">이 페이지에는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받는 링크가 포함되어 있습니다.</p>'
       + '<div class="shop-list">' + shopList(weakList) + '</div>'
