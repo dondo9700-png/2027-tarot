@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무료 타로 · 2027 정미년 신년운세 | VFORGE</title>
+<meta name="description" content="안내자 캐릭터를 고르고 오늘의 기운, 타로 3장, 2027 정미년 신년운세를 무료로 봅니다. 만세력으로 계산한 사주·오행까지, 가입 없이 1분. 입력한 생년월일은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="무료 타로, 2027 신년운세, 정미년, 토정비결, 사주, 오행, 만세력, 오늘의 운세, 오늘의 타로">
+<meta name="author" content="VFORGE">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무료 타로 · 2027 정미년 신년운세">
+<meta property="og:description" content="별빛 마스터·팩폭 도사·단짝·해석가 중 골라서 보는 무료 타로와 2027 신년운세. 만세력 오행 밸런스까지.">
+<meta property="og:image" content="https://dondo9700-png.github.io/2027-tarot/assets/og.png">
+<meta property="og:url" content="https://dondo9700-png.github.io/2027-tarot/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0910">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0910'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23d9b06a' stroke-width='2'/%3E%3Cpath d='M32 12l3.6 12.4L48 28l-12.4 3.6L32 44l-3.6-12.4L16 28l12.4-3.6z' fill='%23d9b06a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0910'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23d9b06a' stroke-width='2'/%3E%3Cpath d='M32 12l3.6 12.4L48 28l-12.4 3.6L32 44l-3.6-12.4L16 28l12.4-3.6z' fill='%23d9b06a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<main class="app">
+  <header class="top">
+    <p class="brand">VFORGE · 만세력 타로</p>
+    <h1>2027 정미년,<br>내 운세는?</h1>
+    <p class="sub">안내자를 고르고, 오늘의 기운과 2027년의 하늘을 읽어 보세요.<br>가입 없이 1분 · 입력한 생년월일은 브라우저 밖으로 나가지 않아요.</p>
+  </header>
+
+  <section class="cast" aria-label="안내자 선택">
+    <p class="cast-label">오늘은 누구에게 물어볼까요?</p>
+    <div class="cast-row" id="castRow"></div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="운세 종류">
+    <button class="tab is-active" id="tab-daily" role="tab" aria-selected="true" aria-controls="panel-daily" data-tab="daily">오늘의 기운</button>
+    <button class="tab" id="tab-tarot" role="tab" aria-selected="false" aria-controls="panel-tarot" data-tab="tarot">타로 3장</button>
+    <button class="tab" id="tab-fortune" role="tab" aria-selected="false" aria-controls="panel-fortune" data-tab="fortune">2027 운세</button>
+  </nav>
+
+  <!-- ============ 오늘의 기운 ============ -->
+  <section class="panel is-active" id="panel-daily" role="tabpanel" aria-labelledby="tab-daily">
+    <div class="guide">
+      <img class="guide-avatar" id="avatarDaily" alt="" width="58" height="58">
+      <div class="guide-main">
+        <p class="guide-name"><b id="nameDaily">별빛</b><span id="roleDaily">별빛 타로 마스터</span></p>
+        <p class="bubble" id="bubbleDaily" aria-live="polite"></p>
+      </div>
+    </div>
+    <div id="dailyBody"></div>
+  </section>
+
+  <!-- ============ 타로 3장 ============ -->
+  <section class="panel" id="panel-tarot" role="tabpanel" aria-labelledby="tab-tarot">
+    <div class="guide">
+      <img class="guide-avatar" id="avatarTarot" alt="" width="58" height="58">
+      <div class="guide-main">
+        <p class="guide-name"><b id="nameTarot">별빛</b><span id="roleTarot">별빛 타로 마스터</span></p>
+        <p class="bubble" id="bubbleTarot" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="spread" id="spread" aria-live="polite"></div>
+    <div class="center"><button class="btn" id="drawBtn" type="button">카드 뽑기</button></div>
+    <div class="reading" id="tarotResult" hidden></div>
+  </section>
+
+  <!-- ============ 2027 운세 ============ -->
+  <section class="panel" id="panel-fortune" role="tabpanel" aria-labelledby="tab-fortune">
+    <div class="guide">
+      <img class="guide-avatar" id="avatarFortune" alt="" width="58" height="58">
+      <div class="guide-main">
+        <p class="guide-name"><b id="nameFortune">별빛</b><span id="roleFortune">별빛 타로 마스터</span></p>
+        <p class="bubble" id="bubbleFortune" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <form class="wizard" id="fortuneForm" autocomplete="off" novalidate>
+      <div class="steps" aria-hidden="true"><i class="st is-on"></i><i class="st"></i><i class="st"></i></div>
+
+      <div class="step is-on" data-step="1">
+        <p class="q" id="q1">이름 또는 닉네임</p>
+        <label class="sr-only" for="uName">이름 또는 닉네임</label>
+        <input class="input" id="uName" type="text" maxlength="12" placeholder="비워 두셔도 괜찮아요" inputmode="text">
+        <p class="hint">결과 문장에만 쓰이고, 어디에도 저장되지 않습니다.</p>
+        <button class="btn btn--wide" type="button" data-next="2">다음</button>
+      </div>
+
+      <div class="step" data-step="2">
+        <p class="q" id="q2">생년월일</p>
+        <div class="date-row">
+          <select id="bYear" aria-label="출생 연도"></select><span class="unit">년</span>
+          <select id="bMonth" aria-label="출생 월"></select><span class="unit">월</span>
+          <select id="bDay" aria-label="출생 일"></select><span class="unit">일</span>
+        </div>
+        <div class="cal-toggle" role="group" aria-label="달력 기준 선택" style="margin-top:10px">
+          <button type="button" class="seg is-active" data-cal="solar" aria-pressed="true">양력</button>
+          <button type="button" class="seg" data-cal="lunar" aria-pressed="false">음력</button>
+        </div>
+        <label class="check" id="leapWrap" hidden><input type="checkbox" id="bLeap"> 윤달(음력 ○월이 두 번 있는 해)로 태어났어요</label>
+        <div class="btn-row">
+          <button class="btn btn--ghost" type="button" data-prev="1">이전</button>
+          <button class="btn" type="button" data-next="3">다음</button>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <p class="q" id="q3">태어난 시간</p>
+        <label class="sr-only" for="bTime">출생 시진</label>
+        <select class="input" id="bTime">
+          <option value="-1">시간 모름 (시주 제외)</option>
+          <option value="0">자시 · 23:00~00:59</option>
+          <option value="1">축시 · 01:00~02:59</option>
+          <option value="2">인시 · 03:00~04:59</option>
+          <option value="3">묘시 · 05:00~06:59</option>
+          <option value="4">진시 · 07:00~08:59</option>
+          <option value="5">사시 · 09:00~10:59</option>
+          <option value="6">오시 · 11:00~12:59</option>
+          <option value="7">미시 · 13:00~14:59</option>
+          <option value="8">신시 · 15:00~16:59</option>
+          <option value="9">유시 · 17:00~18:59</option>
+          <option value="10">술시 · 19:00~20:59</option>
+          <option value="11">해시 · 21:00~22:59</option>
+        </select>
+        <p class="hint">모르시면 그대로 두세요. 연·월·일 6글자로 계산합니다.</p>
+        <div class="btn-row">
+          <button class="btn btn--ghost" type="button" data-prev="2">이전</button>
+          <button class="btn" type="submit">운세 보기</button>
+        </div>
+      </div>
+
+      <p class="error" id="formError" hidden></p>
+      <p class="privacy">🔒 입력한 생년월일은 서버로 전송되지 않고 이 브라우저 메모리에서만 계산됩니다. 저장도 하지 않아요.</p>
+    </form>
+
+    <div class="result" id="fortuneResult" hidden></div>
+  </section>
+
+  <section class="cta" aria-label="심화 리포트">
+    <p class="cta-eyebrow">COMING SOON</p>
+    <h2>더 깊은 2027 리포트</h2>
+    <p>월별 흐름 캘린더 · 재물 달력 · 관계 리포트까지 담은 심화 리포트를 준비하고 있어요. 무료 버전은 계속 무료로 열어 둡니다.</p>
+    <a class="btn btn--ghost" href="https://litt.ly/vforge" target="_blank" rel="noopener">새 소식 받아보기 · litt.ly/vforge</a>
+  </section>
+
+  <footer>
+    <p><span class="fl">고지</span> 본 페이지의 타로와 신년운세는 재미와 마음 점검을 위한 참고용 콘텐츠입니다. 미래를 단정하거나 특정 행동·구매를 권하는 내용이 아니며, 의료·투자·법률 등 중요한 결정의 근거로 사용할 수 없습니다.</p>
+    <p><span class="fl">계산 기준</span> 연주는 입춘, 월주는 절기(節), 일주는 그레고리력 날짜로 계산합니다. 음력은 한국 표준시의 삭(朔)과 중기(中氣)로 환산하며, 시진을 모르면 시주를 제외한 6글자로 봅니다. 자시는 00시 기준입니다.</p>
+    <p><span class="fl">개인정보</span> 생년월일과 이름은 어떤 서버로도 전송·저장되지 않습니다. 모든 계산은 이 페이지의 자바스크립트에서만 이루어집니다.</p>
+    <p>© 2026 VFORGE · <a href="https://vforge-kr.netlify.app" target="_blank" rel="noopener">작업 문의</a></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/extra.js"></script>
+<script src="assets/personas.js"></script>
+<script src="assets/shop.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
